@@ -4,7 +4,7 @@ RPG de terror en 2D (vista desde arriba) con escenas de novela visual, hecho en 
 
 **Leyenda adaptada:** La Dama Tapada (Guayaquil, Ecuador).
 
-**Jugar en el navegador:** https://USUARIO.github.io/REPOSITORIO/ *(reemplazar con el link)*
+**Jugar en el navegador:(https://rafaeljurado0402-commits.github.io/V-deo-juego-Poli-sobrevivientes-/)
 
 ## Historia
 
