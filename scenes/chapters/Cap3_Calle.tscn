@@ -1,0 +1,232 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapters/cap3_calle.gd" id="1_cap3_calle"]
+[ext_resource type="Texture2D" path="res://assets/fondos/calle.png" id="2_calle"]
+[ext_resource type="Script" path="res://scripts/props/farol.gd" id="3_farol"]
+[ext_resource type="PackedScene" path="res://scenes/characters/DamaTapada.tscn" id="4_damatapada"]
+[ext_resource type="Script" path="res://scripts/props/disparador.gd" id="5_disparador"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Jugador.tscn" id="6_jugador"]
+[ext_resource type="PackedScene" path="res://scenes/ui/Hud.tscn" id="7_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(254, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(185, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(240, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(186, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
+size = Vector2(201, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
+size = Vector2(203, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7"]
+size = Vector2(192, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8"]
+size = Vector2(274, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_9"]
+size = Vector2(121, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_10"]
+size = Vector2(157, 98)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11"]
+size = Vector2(265, 98)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12"]
+size = Vector2(202, 98)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13"]
+size = Vector2(206, 98)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_14"]
+size = Vector2(267, 98)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_15"]
+size = Vector2(262, 98)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_16"]
+size = Vector2(202, 98)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_17"]
+size = Vector2(267, 98)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_18"]
+size = Vector2(28, 98)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_19"]
+size = Vector2(1920, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_20"]
+size = Vector2(1920, 98)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_21"]
+size = Vector2(20, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_22"]
+size = Vector2(20, 360)
+
+[node name="Cap3_Calle" type="Node2D"]
+script = ExtResource("1_cap3_calle")
+y_sort_enabled = true
+
+[node name="Fondo" type="Sprite2D" parent="."]
+z_index = -10
+texture = ExtResource("2_calle")
+centered = false
+
+[node name="Oscuridad" type="CanvasModulate" parent="."]
+color = Color(0.6, 0.63, 0.8, 1)
+
+[node name="Colisiones" type="StaticBody2D" parent="."]
+
+[node name="Muro0" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(127.0, 64.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Muro1" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(354.5, 64.0)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="Muro2" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(575.0, 64.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="Muro3" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(796.0, 64.0)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="Muro4" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(997.5, 64.0)
+shape = SubResource("RectangleShape2D_5")
+
+[node name="Muro5" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(1207.5, 64.0)
+shape = SubResource("RectangleShape2D_6")
+
+[node name="Muro6" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(1413.0, 64.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="Muro7" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(1654.0, 64.0)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="Muro8" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(1859.5, 64.0)
+shape = SubResource("RectangleShape2D_9")
+
+[node name="Muro9" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(78.5, 311.0)
+shape = SubResource("RectangleShape2D_10")
+
+[node name="Muro10" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(297.5, 311.0)
+shape = SubResource("RectangleShape2D_11")
+
+[node name="Muro11" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(539.0, 311.0)
+shape = SubResource("RectangleShape2D_12")
+
+[node name="Muro12" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(751.0, 311.0)
+shape = SubResource("RectangleShape2D_13")
+
+[node name="Muro13" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(995.5, 311.0)
+shape = SubResource("RectangleShape2D_14")
+
+[node name="Muro14" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(1268.0, 311.0)
+shape = SubResource("RectangleShape2D_15")
+
+[node name="Muro15" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(1508.0, 311.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="Muro16" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(1750.5, 311.0)
+shape = SubResource("RectangleShape2D_17")
+
+[node name="Muro17" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(1906.0, 311.0)
+shape = SubResource("RectangleShape2D_18")
+
+[node name="Muro18" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(960.0, 64.0)
+shape = SubResource("RectangleShape2D_19")
+
+[node name="Muro19" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(960.0, 311.0)
+shape = SubResource("RectangleShape2D_20")
+
+[node name="Muro20" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(-10.0, 180.0)
+shape = SubResource("RectangleShape2D_21")
+
+[node name="Muro21" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(1930.0, 180.0)
+shape = SubResource("RectangleShape2D_22")
+
+[node name="Farol1" type="Node2D" parent="."]
+script = ExtResource("3_farol")
+position = Vector2(260, 140)
+
+[node name="Farol2" type="Node2D" parent="."]
+script = ExtResource("3_farol")
+position = Vector2(640, 140)
+
+[node name="Farol3" type="Node2D" parent="."]
+script = ExtResource("3_farol")
+position = Vector2(1020, 140)
+
+[node name="Farol4" type="Node2D" parent="."]
+script = ExtResource("3_farol")
+position = Vector2(1400, 140)
+
+[node name="Farol5" type="Node2D" parent="."]
+script = ExtResource("3_farol")
+position = Vector2(1780, 140)
+
+[node name="Dama" parent="." instance=ExtResource("4_damatapada")]
+unique_name_in_owner = true
+
+[node name="InicioPasos" type="Area2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("5_disparador")
+position = Vector2(320, 195)
+tamano = Vector2(16, 110)
+
+[node name="Voltear" type="Area2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("5_disparador")
+position = Vector2(700, 195)
+tamano = Vector2(16, 110)
+
+[node name="Encuentro" type="Area2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("5_disparador")
+position = Vector2(1040, 195)
+tamano = Vector2(16, 110)
+
+[node name="FinalCalle" type="Area2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("5_disparador")
+position = Vector2(1880, 195)
+tamano = Vector2(16, 110)
+
+[node name="PuntoInicio" type="Marker2D" parent="."]
+position = Vector2(60, 196)
+
+[node name="Jugador" parent="." instance=ExtResource("6_jugador")]
+position = Vector2(60, 196)
+
+[node name="Hud" parent="." instance=ExtResource("7_hud")]

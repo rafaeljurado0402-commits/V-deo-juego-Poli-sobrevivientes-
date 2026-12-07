@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/minijuego_golpes.gd" id="1_golpes"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.043, 0.055, 0.102, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.361, 0.251, 0.2, 1)
+
+[node name="MinijuegoGolpes" type="CanvasLayer"]
+layer = 60
+script = ExtResource("1_golpes")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -118.0
+offset_right = 150.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="Contenido" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Instruccion" type="Label" parent="Panel/Contenido"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.945, 0.757, 1)
+theme_override_font_sizes/font_size = 11
+text = "Tres golpes, una pausa y dos golpes"
+horizontal_alignment = 1
+
+[node name="Fila" type="HBoxContainer" parent="Panel/Contenido"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Golpe1" type="ColorRect" parent="Panel/Contenido/Fila"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Golpe2" type="ColorRect" parent="Panel/Contenido/Fila"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Golpe3" type="ColorRect" parent="Panel/Contenido/Fila"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Pausa" type="Control" parent="Panel/Contenido/Fila"]
+custom_minimum_size = Vector2(36, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Golpe4" type="ColorRect" parent="Panel/Contenido/Fila"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Golpe5" type="ColorRect" parent="Panel/Contenido/Fila"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Estado" type="Label" parent="Panel/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.624, 0.773, 0.839, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+autowrap_mode = 3

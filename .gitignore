@@ -1,0 +1,14 @@
+# Caché del editor de Godot (no se sube)
+.godot/
+
+# Exportaciones locales de Windows: el .zip va adjunto en el release, no en el repo
+build/
+*.zip
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Respaldos de Blender
+*.blend1

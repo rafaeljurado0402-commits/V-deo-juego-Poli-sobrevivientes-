@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/creditos.gd" id="1_creditos"]
+
+[node name="Creditos" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_creditos")
+
+[node name="Fondo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Texto" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 360.0
+offset_right = 640.0
+offset_bottom = 1100.0
+theme_override_colors/font_color = Color(1, 0.945, 0.757, 1)
+theme_override_constants/line_spacing = 4
+theme_override_font_sizes/font_size = 11
+text = "LA DAMA TAPADA
+Tres golpes antes del alba
+
+
+Basado en la leyenda guayaquileña
+LA DAMA TAPADA
+(Guayaquil, Ecuador)
+
+
+EQUIPO
+
+[Nombre Apellido] · Capitán/a · Programación
+[Nombre Apellido] · Programación de capítulos
+[Nombre Apellido] · Arte y escenarios
+[Nombre Apellido] · Audio, narrativa y pruebas
+
+
+RECURSOS
+
+Motor: Godot Engine 4 (licencia MIT)
+Tipografía: Open Sans, incluida en Godot (licencia OFL)
+Personajes, escenas y código: el equipo (dibujados con código)
+Fondos del patio, el cuarto y la cantina: generados con IA
+a partir de descripciones del equipo
+Fondos del malecón, la calle, la plaza, la iglesia y la persecución:
+generados por el equipo con código (herramientas/generar_fondos.py)
+Música y efectos de sonido: generados por el equipo
+Voces susurradas: voz «Microsoft Sabina» (Windows), procesada por el equipo
+
+
+AGRADECIMIENTOS
+
+Escuela Superior Politécnica del Litoral · ESPOL
+Fundamentos de Programación
+PyWeekend 19ª edición
+
+
+«Hay historias que se cuentan para dormir…
+y otras que nunca debieron despertar».
+
+
+Gracias por jugar."
+horizontal_alignment = 1
+
+[node name="Saltar" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -18.0
+offset_right = -8.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.4, 0.4, 0.45, 1)
+theme_override_font_sizes/font_size = 8
+text = "E / Espacio: saltar"
+horizontal_alignment = 2

@@ -1,0 +1,204 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapters/cap4_bucle.gd" id="1_cap4_bucle"]
+[ext_resource type="Texture2D" path="res://assets/fondos/plaza.png" id="2_plaza"]
+[ext_resource type="Script" path="res://scripts/props/farol.gd" id="3_farol"]
+[ext_resource type="Script" path="res://scripts/props/simbolo.gd" id="4_simbolo"]
+[ext_resource type="Script" path="res://scripts/props/escondite.gd" id="5_escondite"]
+[ext_resource type="PackedScene" path="res://scenes/characters/DamaTapada.tscn" id="6_damatapada"]
+[ext_resource type="Script" path="res://scripts/props/disparador.gd" id="7_disparador"]
+[ext_resource type="Script" path="res://scripts/characters/medidor_cordura.gd" id="8_medidor_cord"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Jugador.tscn" id="9_jugador"]
+[ext_resource type="PackedScene" path="res://scenes/ui/Hud.tscn" id="10_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(350, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(250, 85)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(350, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(250, 85)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
+size = Vector2(250, 245)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
+size = Vector2(100, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7"]
+size = Vector2(250, 245)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8"]
+size = Vector2(100, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_9"]
+size = Vector2(800, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_10"]
+size = Vector2(20, 600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11"]
+size = Vector2(20, 600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12"]
+size = Vector2(800, 20)
+
+[node name="Cap4_Bucle" type="Node2D"]
+script = ExtResource("1_cap4_bucle")
+y_sort_enabled = true
+
+[node name="Fondo" type="Sprite2D" parent="."]
+z_index = -10
+texture = ExtResource("2_plaza")
+centered = false
+
+[node name="Oscuridad" type="CanvasModulate" parent="."]
+color = Color(0.55, 0.57, 0.75, 1)
+
+[node name="Colisiones" type="StaticBody2D" parent="."]
+
+[node name="Muro0" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(175.0, 90.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Muro1" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(125.0, 222.5)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="Muro2" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(625.0, 90.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="Muro3" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(675.0, 222.5)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="Muro4" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(125.0, 477.5)
+shape = SubResource("RectangleShape2D_5")
+
+[node name="Muro5" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(300.0, 520.0)
+shape = SubResource("RectangleShape2D_6")
+
+[node name="Muro6" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(675.0, 477.5)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="Muro7" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(500.0, 520.0)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="Muro8" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(400.0, -10.0)
+shape = SubResource("RectangleShape2D_9")
+
+[node name="Muro9" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(-10.0, 300.0)
+shape = SubResource("RectangleShape2D_10")
+
+[node name="Muro10" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(810.0, 300.0)
+shape = SubResource("RectangleShape2D_11")
+
+[node name="Muro11" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(400.0, 610.0)
+shape = SubResource("RectangleShape2D_12")
+
+[node name="Farol1" type="Node2D" parent="."]
+script = ExtResource("3_farol")
+position = Vector2(268, 200)
+
+[node name="Farol2" type="Node2D" parent="."]
+script = ExtResource("3_farol")
+position = Vector2(532, 200)
+
+[node name="Farol3" type="Node2D" parent="."]
+script = ExtResource("3_farol")
+position = Vector2(268, 432)
+
+[node name="Farol4" type="Node2D" parent="."]
+script = ExtResource("3_farol")
+position = Vector2(532, 432)
+
+[node name="SimboloNorte" type="Area2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_simbolo")
+position = Vector2(462, 194)
+con_poste = true
+
+[node name="SimboloOeste" type="Area2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_simbolo")
+position = Vector2(262, 258)
+con_poste = true
+
+[node name="SimboloEste" type="Area2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_simbolo")
+position = Vector2(538, 258)
+con_poste = true
+
+[node name="Ropero1" type="Area2D" parent="."]
+script = ExtResource("5_escondite")
+position = Vector2(300, 196)
+
+[node name="Ropero2" type="Area2D" parent="."]
+script = ExtResource("5_escondite")
+position = Vector2(500, 438)
+
+[node name="Dama" parent="." instance=ExtResource("6_damatapada")]
+unique_name_in_owner = true
+
+[node name="DamaNorte" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(400, 30)
+
+[node name="DamaOeste" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(30, 310)
+
+[node name="DamaEste" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(770, 310)
+
+[node name="Inicio" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(400, 560)
+
+[node name="SalidaNorte" type="Area2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("7_disparador")
+position = Vector2(400, 8)
+tamano = Vector2(100, 16)
+una_vez = false
+
+[node name="SalidaOeste" type="Area2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("7_disparador")
+position = Vector2(8, 310)
+tamano = Vector2(16, 90)
+una_vez = false
+
+[node name="SalidaEste" type="Area2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("7_disparador")
+position = Vector2(792, 310)
+tamano = Vector2(16, 90)
+una_vez = false
+
+[node name="MedidorCordura" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("8_medidor_cord")
+
+[node name="PuntoInicio" type="Marker2D" parent="."]
+position = Vector2(400, 560)
+
+[node name="Jugador" parent="." instance=ExtResource("9_jugador")]
+position = Vector2(400, 560)
+
+[node name="Hud" parent="." instance=ExtResource("10_hud")]

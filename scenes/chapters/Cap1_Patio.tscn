@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapters/cap1_patio.gd" id="1_cap1_patio"]
+[ext_resource type="Texture2D" path="res://assets/fondos/patio.png" id="2_patio"]
+[ext_resource type="Script" path="res://scripts/props/farol.gd" id="3_farol"]
+[ext_resource type="Script" path="res://scripts/props/disparador.gd" id="4_disparador"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Jugador.tscn" id="5_jugador"]
+[ext_resource type="PackedScene" path="res://scenes/ui/Hud.tscn" id="6_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(247, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(32, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(58, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(66, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
+size = Vector2(18, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
+size = Vector2(640, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7"]
+size = Vector2(34, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8"]
+size = Vector2(36, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_9"]
+size = Vector2(292, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_10"]
+size = Vector2(292, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11"]
+size = Vector2(640, 24)
+
+[node name="Cap1_Patio" type="Node2D"]
+script = ExtResource("1_cap1_patio")
+y_sort_enabled = true
+
+[node name="Fondo" type="Sprite2D" parent="."]
+z_index = -10
+texture = ExtResource("2_patio")
+centered = false
+
+[node name="Oscuridad" type="CanvasModulate" parent="."]
+color = Color(0.78, 0.8, 0.92, 1)
+
+[node name="Colisiones" type="StaticBody2D" parent="."]
+
+[node name="Casa" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(318.5, 64.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Arbol" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(102.0, 164.0)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="Pozo" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(131.0, 260.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="Barriles" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(533.0, 114.0)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="Farol" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(517.0, 271.0)
+shape = SubResource("RectangleShape2D_5")
+
+[node name="CercaArriba" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(320.0, 12.0)
+shape = SubResource("RectangleShape2D_6")
+
+[node name="CercaIzq" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(17.0, 180.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="CercaDer" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(622.0, 180.0)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="CercaAbajoIzq" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(146.0, 341.0)
+shape = SubResource("RectangleShape2D_9")
+
+[node name="CercaAbajoDer" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(494.0, 341.0)
+shape = SubResource("RectangleShape2D_10")
+
+[node name="LimiteAbajo" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(320.0, 368.0)
+shape = SubResource("RectangleShape2D_11")
+
+[node name="Farol" type="Node2D" parent="."]
+script = ExtResource("3_farol")
+position = Vector2(516, 278)
+dibujar_poste = false
+altura_luz = 76.0
+radio_luz = 70.0
+
+[node name="DesdeCasa" type="Marker2D" parent="."]
+position = Vector2(320, 168)
+
+[node name="Porton" type="Area2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_disparador")
+position = Vector2(320, 342)
+tamano = Vector2(52, 24)
+
+[node name="PuntoInicio" type="Marker2D" parent="."]
+position = Vector2(320, 230)
+
+[node name="Jugador" parent="." instance=ExtResource("5_jugador")]
+position = Vector2(320, 230)
+
+[node name="Hud" parent="." instance=ExtResource("6_hud")]

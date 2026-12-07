@@ -1,0 +1,153 @@
+{
+	"cap1_cuento": [
+		{"texto": "La noche ha caído sobre Guayaquil."},
+		{"quien": "Tomás", "texto": "Papá, cuéntanos una historia antes de dormir."},
+		{"quien": "Rosa", "texto": "¡Una de miedo, papá!"},
+		{"quien": "Aurelio", "texto": "Está bien… Dicen que cuando todos duermen aparece por las calles una mujer misteriosa."},
+		{"quien": "Aurelio", "texto": "Viste completamente de negro y cubre su rostro con un velo. Atrae a los hombres con su belleza y un aroma irresistible."},
+		{"quien": "Aurelio", "texto": "Y quienes deciden seguirla… jamás vuelven a ser los mismos."},
+		{"quien": "Tomás", "texto": "¿Y esa mujer existe de verdad?"},
+		{"quien": "Aurelio", "texto": "Son historias de otros tiempos. No tienen por qué tener miedo."}
+	],
+	"cap1_promesa": [
+		{"quien": "Rosa", "texto": "Papá… ¿estarás en casa cuando despertemos?"},
+		{"quien": "Aurelio", "texto": "Claro que sí. Se los prometo."},
+		{"quien": "Aurelio", "texto": "Y si alguna vez llego tarde, reconozcan mi llamado en la puerta: tres golpes, una pausa y dos golpes."},
+		{"quien": "Aurelio", "texto": "Escuchen bien. Así suena:"}
+	],
+	"cap1_despedida": [
+		{"quien": "Rosa", "texto": "Tres golpes, una pausa y dos golpes…"},
+		{"quien": "Aurelio", "texto": "Eso es. Ahora, a dormir."},
+		{"texto": "Aurelio espera a que los niños se duerman. Apaga la vela y toma su sombrero y su abrigo."},
+		{"texto": "Piensa visitar un rato la cantina del malecón y volver antes del amanecer."}
+	],
+	"cap2_inicio": [
+		{"texto": "El malecón está casi vacío. Del río Guayas sube un olor a sal y a madera mojada."},
+		{"texto": "Al fondo, la cantina de Ramón todavía tiene luz."}
+	],
+	"cap2_ramon": [
+		{"quien": "Ramón", "texto": "¡Don Aurelio! Pase, pase. ¿Lo de siempre?"},
+		{"quien": "Aurelio", "texto": "Lo de siempre, Ramón. Pero solo un rato."},
+		{"texto": "Conversan largo rato. Afuera, el río sigue corriendo en la oscuridad."},
+		{"quien": "Ramón", "texto": "Ya es bastante tarde, Aurelio. Voy a cerrar. Le recomiendo que se vaya directamente a casa."},
+		{"quien": "Aurelio", "texto": "No se preocupe, Ramón. Conozco estas calles."},
+		{"quien": "Ramón", "texto": "No es de las calles de lo que debería preocuparse… Últimamente han visto a una mujer vestida de negro por estos caminos."},
+		{"quien": "Ramón", "texto": "La llaman la Dama Tapada. Se les aparece a los hombres que salen tarde de las cantinas. Huele a flores… hasta que se levanta el velo."},
+		{"quien": "Ramón", "texto": "Si se la encuentra, no se detenga. Y si se pierde, busque su calle: la del almendro viejo. Ese árbol nunca se mueve de su sitio."},
+		{"quien": "Aurelio", "texto": "Gracias, Ramón. Buenas noches."}
+	],
+	"cap2_ramon_repetir": [
+		{"quien": "Ramón", "texto": "Váyase a casa, Aurelio. Por la calle del almendro, y sin detenerse."}
+	],
+	"cap2_marinero": [
+		{"quien": "Marinero", "texto": "Llegué hoy en una balandra desde Puná. En el río se oyen cosas raras de noche…"},
+		{"quien": "Marinero", "texto": "Un compañero juró que vio a una mujer de negro caminando por el muelle. Sin hacer ruido. Sin dejar huellas."}
+	],
+	"cap2_marinero_repetir": [
+		{"quien": "Marinero", "texto": "Yo no salgo de aquí hasta que amanezca."}
+	],
+	"cap2_musico": [
+		{"quien": "Músico", "texto": "¿Le gusta el pasillo, don Aurelio? Este lo compuse para una mujer que nunca me dijo su nombre."},
+		{"quien": "Músico", "texto": "La vi una sola vez, bajo un farol. Olía a jazmín. Desde entonces no puedo dormir."}
+	],
+	"cap2_musico_repetir": [
+		{"quien": "Músico", "texto": "Si la ve… no la mire a la cara."}
+	],
+	"cap2_viejo": [
+		{"quien": "Viejo", "texto": "Siéntese, siéntese. ¿Sabe por qué hay símbolos tallados en las puertas del malecón?"},
+		{"quien": "Viejo", "texto": "Los ponían los antiguos para no perderse de noche. Mi padre decía:"},
+		{"quien": "Viejo", "texto": "«La cruz te guarda, el ancla te sostiene, la llave te abre el camino y la flor te lleva a casa». En ese orden, nunca al revés."},
+		{"quien": "Aurelio", "texto": "La cruz, el ancla, la llave y la flor. Lo tendré en cuenta."}
+	],
+	"cap2_viejo_repetir": [
+		{"quien": "Viejo", "texto": "La cruz, el ancla, la llave y la flor. No lo olvide."}
+	],
+	"cap3_inicio": [
+		{"texto": "La calle está desierta. Los faroles iluminan apenas unos metros del camino."}
+	],
+	"cap3_voz": [
+		{"texto": "Una voz de mujer suena justo a sus espaldas."},
+		{"quien": "Dama Tapada", "texto": "Buenas noches, caballero…"}
+	],
+	"cap3_encuentro": [
+		{"texto": "Es una mujer vestida de negro. Un velo oscuro le cubre el rostro. Huele a flores dulces."},
+		{"quien": "Aurelio", "texto": "Buenas noches, señora. ¿Se encuentra perdida?"},
+		{"quien": "Dama Tapada", "texto": "Quizás… ¿Me acompañaría un momento?", "opciones": ["Aceptar acompañarla", "Rechazar la invitación y seguir hacia casa"]}
+	],
+	"cap3_acepta": [
+		{"quien": "Aurelio", "texto": "Será un honor, señora. Solo un momento."},
+		{"quien": "Dama Tapada", "texto": "Sígame, caballero… y no se quede atrás."}
+	],
+	"cap3_rechaza": [
+		{"quien": "Aurelio", "texto": "Disculpe, señora. Mis hijos me esperan."},
+		{"quien": "Dama Tapada", "texto": "Como usted diga… Nos veremos, caballero."}
+	],
+	"cap3_revela_acepta": [
+		{"quien": "", "texto": "Caminaron largo rato. Las calles ya no se parecen a ninguna que Aurelio conozca."},
+		{"quien": "", "texto": "El perfume de flores se vuelve dulzón… y luego, podrido."},
+		{"quien": "Dama Tapada", "texto": "Usted ha sido muy amable, caballero…"},
+		{"quien": "Aurelio", "texto": "¿Señora? ¿Dónde estamos?"}
+	],
+	"cap3_revela_rechaza": [
+		{"quien": "", "texto": "Al fondo de la calle, bajo el farol, ella lo está esperando."},
+		{"quien": "Dama Tapada", "texto": "Nadie me deja sola, caballero…"},
+		{"quien": "Aurelio", "texto": "Déjeme pasar, señora. Por favor."}
+	],
+	"cap4_dama": [
+		{"quien": "Dama Tapada", "texto": "¿Está seguro de que sabe regresar a casa?"}
+	],
+	"cap5_entrada": [
+		{"texto": "La iglesia está casi a oscuras. Algunas velas siguen encendidas."},
+		{"quien": "Aurelio", "texto": "Aquí no podrá entrar… ¿verdad?"},
+		{"texto": "Sobre una mesa hay un rosario roto. Junto al altar, la pila de agua bendita está vacía."}
+	],
+	"cap5_libro": [
+		{"texto": "Un pequeño libro de oraciones. En la última página alguien escribió:"},
+		{"texto": "«Primero la cuenta del alba: blanca. Luego la de la sangre: roja. Después el cielo: azul. Más tarde la gloria: dorada. Y al final, la noche: negra»."}
+	],
+	"cap5_cruz": [
+		{"texto": "Algo brilla sobre el altar: una pequeña cruz de metal que antes no estaba ahí."}
+	],
+	"cap5_salida": [
+		{"quien": "Aurelio", "texto": "El rosario y el agua bendita no la van a destruir… pero me darán tiempo."},
+		{"quien": "Aurelio", "texto": "Rosa, Tomás… ya voy."}
+	],
+	"cap6_cruce": [
+		{"quien": "Aurelio", "texto": "Tres calles… ¿Cuál era la mía?"},
+		{"quien": "Aurelio", "texto": "Ramón lo dijo: la del almendro viejo."}
+	],
+	"cap6_almendro": [
+		{"texto": "Entre la niebla aparece un árbol torcido, enorme, con las ramas como dedos."},
+		{"quien": "Aurelio", "texto": "El almendro viejo… Ramón tenía razón."},
+		{"quien": "Aurelio", "texto": "Mi casa está a la vuelta. ¡Ya casi!"}
+	],
+	"cap7_puerta": [
+		{"texto": "Por fin, su casa. La puerta está cerrada y los niños duermen."},
+		{"quien": "Aurelio", "texto": "Las llaves… ¡No están!"},
+		{"texto": "Al final de la calle, una silueta negra espera bajo un farol."},
+		{"quien": "Aurelio", "texto": "El cuento… el llamado. Tres golpes, una pausa y dos golpes."}
+	],
+	"cap7_rosa": [
+		{"quien": "Rosa", "texto": "¿Papá?"},
+		{"quien": "Aurelio", "texto": "¡Rosa, abre la puerta! ¡Soy yo!"},
+		{"texto": "La puerta se abre lentamente. Aurelio entra y la cierra justo a tiempo."}
+	],
+	"epi_ventana": [
+		{"texto": "Por la ventana se ve a la mujer, inmóvil, observando la casa."},
+		{"texto": "Por primera vez, la luz de una vela empieza a iluminar su rostro."},
+		{"texto": "La mujer levanta lentamente el velo…"}
+	],
+	"epi_ninos": [
+		{"texto": "Amanece. Aurelio se sienta junto a sus hijos, agotado."},
+		{"quien": "Rosa", "texto": "Papá… ¿por qué tardaste tanto?"},
+		{"quien": "Aurelio", "texto": "Tuve una noche bastante larga, hija. Pero ya estoy aquí."},
+		{"quien": "Tomás", "texto": "¿Y la mujer de tu cuento? ¿La viste?"},
+		{"texto": "Aurelio se queda en silencio."}
+	],
+	"epi_acepto": [
+		{"texto": "Aurelio recuerda el camino que recorrió a su lado y aquel aroma dulce que, al final, se volvió insoportable."}
+	],
+	"epi_final": [
+		{"quien": "Aurelio", "texto": "Duerman. Ya no tienen de qué preocuparse."}
+	]
+}

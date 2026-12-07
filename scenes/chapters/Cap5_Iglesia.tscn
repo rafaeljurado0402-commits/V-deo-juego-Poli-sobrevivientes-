@@ -1,0 +1,391 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapters/cap5_iglesia.gd" id="1_cap5_iglesia"]
+[ext_resource type="Texture2D" path="res://assets/fondos/iglesia.png" id="2_iglesia"]
+[ext_resource type="Script" path="res://scripts/props/vela.gd" id="3_vela"]
+[ext_resource type="Script" path="res://scripts/props/objeto_simple.gd" id="4_objeto_simpl"]
+[ext_resource type="Script" path="res://scripts/props/interactuable.gd" id="5_interactuabl"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Jugador.tscn" id="6_jugador"]
+[ext_resource type="PackedScene" path="res://scenes/ui/Hud.tscn" id="7_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(460, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(14, 520)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(210, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(210, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
+size = Vector2(40, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
+size = Vector2(14, 420)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7"]
+size = Vector2(14, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8"]
+size = Vector2(380, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_9"]
+size = Vector2(14, 420)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_10"]
+size = Vector2(380, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11"]
+size = Vector2(140, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12"]
+size = Vector2(24, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13"]
+size = Vector2(24, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_14"]
+size = Vector2(28, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_15"]
+size = Vector2(150, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_16"]
+size = Vector2(150, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_17"]
+size = Vector2(150, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_18"]
+size = Vector2(150, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_19"]
+size = Vector2(150, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_20"]
+size = Vector2(150, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_21"]
+size = Vector2(150, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_22"]
+size = Vector2(150, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_23"]
+size = Vector2(150, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_24"]
+size = Vector2(150, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_25"]
+size = Vector2(150, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_26"]
+size = Vector2(150, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_27"]
+size = Vector2(44, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_28"]
+size = Vector2(14, 8)
+
+[node name="Cap5_Iglesia" type="Node2D"]
+script = ExtResource("1_cap5_iglesia")
+y_sort_enabled = true
+
+[node name="Fondo" type="Sprite2D" parent="."]
+z_index = -10
+texture = ExtResource("2_iglesia")
+centered = false
+
+[node name="Oscuridad" type="CanvasModulate" parent="."]
+color = Color(0.55, 0.55, 0.7, 1)
+
+[node name="Colisiones" type="StaticBody2D" parent="."]
+
+[node name="Muro0" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(270.0, 27.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Muro1" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(47.0, 280.0)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="Muro2" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(145.0, 533.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="Muro3" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(395.0, 533.0)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="Muro4" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(270.0, 550.0)
+shape = SubResource("RectangleShape2D_5")
+
+[node name="Muro5" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(493.0, 230.0)
+shape = SubResource("RectangleShape2D_6")
+
+[node name="Muro6" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(493.0, 510.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="Muro7" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(690.0, 127.0)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="Muro8" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(873.0, 330.0)
+shape = SubResource("RectangleShape2D_9")
+
+[node name="Muro9" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(690.0, 533.0)
+shape = SubResource("RectangleShape2D_10")
+
+[node name="Muro10" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(270.0, 66.0)
+shape = SubResource("RectangleShape2D_11")
+
+[node name="Muro11" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(110.0, 95.0)
+shape = SubResource("RectangleShape2D_12")
+
+[node name="Muro12" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(160.0, 80.0)
+shape = SubResource("RectangleShape2D_13")
+
+[node name="Muro13" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(400.0, 95.0)
+shape = SubResource("RectangleShape2D_14")
+
+[node name="Muro14" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(155.0, 168.0)
+shape = SubResource("RectangleShape2D_15")
+
+[node name="Muro15" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(385.0, 168.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="Muro16" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(155.0, 218.0)
+shape = SubResource("RectangleShape2D_17")
+
+[node name="Muro17" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(385.0, 218.0)
+shape = SubResource("RectangleShape2D_18")
+
+[node name="Muro18" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(155.0, 268.0)
+shape = SubResource("RectangleShape2D_19")
+
+[node name="Muro19" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(385.0, 268.0)
+shape = SubResource("RectangleShape2D_20")
+
+[node name="Muro20" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(155.0, 318.0)
+shape = SubResource("RectangleShape2D_21")
+
+[node name="Muro21" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(385.0, 318.0)
+shape = SubResource("RectangleShape2D_22")
+
+[node name="Muro22" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(155.0, 368.0)
+shape = SubResource("RectangleShape2D_23")
+
+[node name="Muro23" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(385.0, 368.0)
+shape = SubResource("RectangleShape2D_24")
+
+[node name="Muro24" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(155.0, 418.0)
+shape = SubResource("RectangleShape2D_25")
+
+[node name="Muro25" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(385.0, 418.0)
+shape = SubResource("RectangleShape2D_26")
+
+[node name="Muro26" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(760.0, 250.0)
+shape = SubResource("RectangleShape2D_27")
+
+[node name="Muro27" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(820.0, 483.0)
+shape = SubResource("RectangleShape2D_28")
+
+[node name="VelaAltar1" type="Node2D" parent="."]
+script = ExtResource("3_vela")
+position = Vector2(215, 48)
+radio_luz = 60.0
+
+[node name="VelaAltar2" type="Node2D" parent="."]
+script = ExtResource("3_vela")
+position = Vector2(325, 48)
+radio_luz = 60.0
+
+[node name="Vela1" type="Node2D" parent="."]
+script = ExtResource("3_vela")
+position = Vector2(66, 150)
+apagable = true
+radio_luz = 55.0
+
+[node name="Vela2" type="Node2D" parent="."]
+script = ExtResource("3_vela")
+position = Vector2(474, 150)
+apagable = true
+radio_luz = 55.0
+
+[node name="Vela3" type="Node2D" parent="."]
+script = ExtResource("3_vela")
+position = Vector2(66, 300)
+apagable = true
+radio_luz = 55.0
+
+[node name="Vela4" type="Node2D" parent="."]
+script = ExtResource("3_vela")
+position = Vector2(474, 300)
+apagable = true
+radio_luz = 55.0
+
+[node name="Vela5" type="Node2D" parent="."]
+script = ExtResource("3_vela")
+position = Vector2(66, 450)
+apagable = true
+radio_luz = 55.0
+
+[node name="Vela6" type="Node2D" parent="."]
+script = ExtResource("3_vela")
+position = Vector2(474, 450)
+apagable = true
+radio_luz = 55.0
+
+[node name="Rosario" type="Area2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_objeto_simpl")
+position = Vector2(160, 84)
+texto_accion = "Examinar el rosario roto"
+forma = "circulo"
+tamano = Vector2(9, 6)
+color = Color(0.35, 0.22, 0.15, 1)
+radio = 16.0
+
+[node name="Libro" type="Area2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_objeto_simpl")
+position = Vector2(110, 98)
+texto_accion = "Leer el libro"
+forma = "caja"
+tamano = Vector2(12, 8)
+color = Color(0.4, 0.12, 0.1, 1)
+radio = 16.0
+
+[node name="Jarra" type="Area2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_objeto_simpl")
+position = Vector2(455, 500)
+texto_accion = "Tomar la jarra"
+forma = "circulo"
+tamano = Vector2(9, 11)
+color = Color(0.62, 0.36, 0.2, 1)
+radio = 14.0
+
+[node name="Pozo" type="Area2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("5_interactuabl")
+position = Vector2(760, 280)
+texto_accion = "Sacar agua del pozo"
+radio = 18.0
+
+[node name="Pila" type="Area2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("5_interactuabl")
+position = Vector2(400, 116)
+texto_accion = "Mirar la pila"
+radio = 14.0
+
+[node name="Cruz" type="Area2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_objeto_simpl")
+position = Vector2(270, 90)
+texto_accion = "Tomar la cruz"
+forma = "caja"
+tamano = Vector2(4, 12)
+color = Color(0.95, 0.78, 0.3, 1)
+brillo = true
+radio = 16.0
+
+[node name="PuertaSalida" type="Area2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("5_interactuabl")
+position = Vector2(270, 528)
+texto_accion = "Abrir la puerta"
+radio = 16.0
+mensaje_bloqueado = "La puerta no cede. Algo te retiene aquí."
+
+[node name="Cuenta_blanca" type="Area2D" parent="." groups=["cuentas"]]
+script = ExtResource("4_objeto_simpl")
+position = Vector2(72, 505)
+texto_accion = "Recoger la cuenta"
+forma = "circulo"
+tamano = Vector2(5, 5)
+color = Color(0.95, 0.95, 0.9, 1)
+brillo = true
+desaparecer_al_usar = true
+clave = "blanca"
+
+[node name="Cuenta_roja" type="Area2D" parent="." groups=["cuentas"]]
+script = ExtResource("4_objeto_simpl")
+position = Vector2(470, 100)
+texto_accion = "Recoger la cuenta"
+forma = "circulo"
+tamano = Vector2(5, 5)
+color = Color(0.75, 0.12, 0.12, 1)
+brillo = true
+desaparecer_al_usar = true
+clave = "roja"
+
+[node name="Cuenta_dorada" type="Area2D" parent="." groups=["cuentas"]]
+script = ExtResource("4_objeto_simpl")
+position = Vector2(92, 236)
+texto_accion = "Recoger la cuenta"
+forma = "circulo"
+tamano = Vector2(5, 5)
+color = Color(0.95, 0.75, 0.25, 1)
+brillo = true
+desaparecer_al_usar = true
+clave = "dorada"
+
+[node name="Cuenta_azul" type="Area2D" parent="." groups=["cuentas"]]
+script = ExtResource("4_objeto_simpl")
+position = Vector2(620, 470)
+texto_accion = "Recoger la cuenta"
+forma = "circulo"
+tamano = Vector2(5, 5)
+color = Color(0.2, 0.35, 0.85, 1)
+brillo = true
+desaparecer_al_usar = true
+clave = "azul"
+
+[node name="Cuenta_negra" type="Area2D" parent="." groups=["cuentas"]]
+script = ExtResource("4_objeto_simpl")
+position = Vector2(850, 150)
+texto_accion = "Recoger la cuenta"
+forma = "circulo"
+tamano = Vector2(5, 5)
+color = Color(0.25, 0.15, 0.35, 1)
+brillo = true
+desaparecer_al_usar = true
+clave = "negra"
+
+[node name="PuntoInicio" type="Marker2D" parent="."]
+position = Vector2(270, 505)
+
+[node name="Jugador" parent="." instance=ExtResource("6_jugador")]
+position = Vector2(270, 505)
+
+[node name="Hud" parent="." instance=ExtResource("7_hud")]

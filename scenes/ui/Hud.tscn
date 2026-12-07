@@ -1,0 +1,257 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="Shader" path="res://assets/shaders/vineta.gdshader" id="2_vineta"]
+
+[ext_resource type="Script" path="res://scripts/ui/iconos_vida.gd" id="9_vidas"]
+
+[ext_resource type="Shader" path="res://assets/shaders/distorsion.gdshader" id="10_distorsion"]
+
+[ext_resource type="Shader" path="res://assets/shaders/grano.gdshader" id="11_grano"]
+
+[sub_resource type="ShaderMaterial" id="Material_grano"]
+shader = ExtResource("11_grano")
+shader_parameter/grano = 0.06
+
+[sub_resource type="ShaderMaterial" id="Material_distorsion"]
+shader = ExtResource("10_distorsion")
+shader_parameter/miedo = 0.0
+shader_parameter/grano = 0.0
+
+[sub_resource type="ShaderMaterial" id="Material_vineta"]
+shader = ExtResource("2_vineta")
+shader_parameter/color = Color(0, 0, 0, 1)
+shader_parameter/intensidad = 0.0
+
+[sub_resource type="ShaderMaterial" id="Material_aroma"]
+shader = ExtResource("2_vineta")
+shader_parameter/color = Color(0.357, 0.227, 0.478, 1)
+shader_parameter/intensidad = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_fondo_barra"]
+bg_color = Color(0.078, 0.106, 0.18, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.361, 0.251, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_relleno_barra"]
+bg_color = Color(0.949, 0.757, 0.306, 1)
+
+[node name="Hud" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_hud")
+
+[node name="Raiz" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Distorsion" type="ColorRect" parent="Raiz"]
+unique_name_in_owner = true
+visible = false
+material = SubResource("Material_distorsion")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Grano" type="ColorRect" parent="Raiz"]
+material = SubResource("Material_grano")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Vineta" type="ColorRect" parent="Raiz"]
+unique_name_in_owner = true
+material = SubResource("Material_vineta")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Aroma" type="ColorRect" parent="Raiz"]
+unique_name_in_owner = true
+material = SubResource("Material_aroma")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Mira" type="Label" parent="Raiz"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -12.0
+offset_right = 10.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.945, 0.757, 0.6)
+theme_override_font_sizes/font_size = 12
+text = "·"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextoAccion" type="Label" parent="Raiz"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = 14.0
+offset_right = 150.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.945, 0.757, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+
+[node name="Objetivo" type="Label" parent="Raiz"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 400.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(0.624, 0.773, 0.839, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 9
+autowrap_mode = 3
+
+[node name="PanelCordura" type="HBoxContainer" parent="Raiz"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 28.0
+offset_right = 150.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Etiqueta" type="Label" parent="Raiz/PanelCordura"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.945, 0.757, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 8
+text = "Cordura"
+
+[node name="BarraCordura" type="ProgressBar" parent="Raiz/PanelCordura"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 8)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBox_fondo_barra")
+theme_override_styles/fill = SubResource("StyleBox_relleno_barra")
+value = 100.0
+show_percentage = false
+
+[node name="Vidas" type="Control" parent="Raiz"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 43.0
+offset_right = 80.0
+offset_bottom = 57.0
+mouse_filter = 2
+script = ExtResource("9_vidas")
+
+[node name="Inventario" type="Label" parent="Raiz"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -20.0
+offset_right = -10.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.945, 0.757, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 2
+
+[node name="Mensaje" type="Label" parent="Raiz"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -150.0
+offset_right = -40.0
+offset_bottom = -116.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.945, 0.757, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3
+
+[node name="AvisoPausa" type="ColorRect" parent="Raiz"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Texto" type="Label" parent="Raiz/AvisoPausa"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.945, 0.757, 1)
+theme_override_font_sizes/font_size = 14
+text = "Pausa
+Esc para continuar"
+horizontal_alignment = 1
+vertical_alignment = 1
