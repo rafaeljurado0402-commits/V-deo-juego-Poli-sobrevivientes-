@@ -2,7 +2,7 @@ extends Control
 ## Créditos finales. Suben solos; E, Espacio, Esc o clic para saltar.
 ## El texto se edita directamente en el nodo Texto de Creditos.tscn.
 
-const DURACION: float = 40.0
+const DURACION: float = 45.0
 
 var _terminando: bool = false
 

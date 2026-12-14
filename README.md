@@ -4,7 +4,7 @@ RPG de terror en 2D (vista desde arriba) con escenas de novela visual, hecho en 
 
 **Leyenda adaptada:** La Dama Tapada (Guayaquil, Ecuador).
 
-**Jugar en el navegador:(https://rafaeljurado0402-commits.github.io/V-deo-juego-Poli-sobrevivientes-/)
+**Jugar en el navegador:** https://USUARIO.github.io/REPOSITORIO/ *(reemplazar al publicar; probar en Chrome o Edge de escritorio)*
 
 ## Historia
 
@@ -62,8 +62,9 @@ Dónde cambiar cada cosa:
 | Fondos generados por código (malecón, calle, plaza, iglesia, persecución) | `herramientas/generar_fondos.py` (Python + Pillow) |
 | Velocidad de Aurelio, ruido, linterna | `scripts/characters/jugador.gd` |
 | Velocidad, vista y oído de la Dama | `scripts/characters/dama.gd` |
-| Primer plano de la Dama (velo y calavera) | `scripts/characters/retrato_dama.gd` |
-| Aspecto de los personajes | `scripts/characters/figura.gd` y el Inspector de cada `Npc` |
+| Primer plano de la Dama (velo y rostro) | `scripts/characters/retrato_dama.gd` |
+| Sprites de Aurelio, Ramón y la Dama (hojas LPC) | `assets/personajes/` y `scripts/characters/sprite_lpc.gd` (el campo `sprite` del `Npc` elige la hoja) |
+| Aspecto de los demás personajes (dibujados con código) | `scripts/characters/figura.gd` y el Inspector de cada `Npc` |
 | Sustos de la Dama (de frente, detrás, al fondo) | `scripts/props/sustos_dama.gd` |
 | Ritmo del llamado en la puerta | `scripts/ui/minijuego_golpes.gd` |
 | Minijuego del trance | `scripts/ui/minijuego_trance.gd` |
@@ -72,7 +73,7 @@ Dónde cambiar cada cosa:
 | Sonidos | `assets/audio/sfx/` y `assets/audio/ambiente/` (se pueden reemplazar por `.ogg` con el mismo nombre) |
 | Créditos | nodo `Texto` de `scenes/ui/Creditos.tscn` |
 
-Los personajes, la Dama, los faroles, los símbolos y los objetos se dibujan con código (`_draw()`), sin imágenes: se pueden cambiar colores y detalles desde el Inspector.
+Los demás personajes, los faroles, los símbolos y los objetos se dibujan con código (`_draw()`), sin imágenes: se pueden cambiar colores y detalles desde el Inspector.
 
 ## Prueba automática
 
@@ -94,19 +95,24 @@ Debe terminar con `== RECORRIDO COMPLETO SIN ERRORES`. `acepta` prueba la otra r
 
 ## Integrantes
 
-| Nombre | Usuario de GitHub |
-| Natasha Ortiz | @NatashaOrt |
-| Jonathan Pico | @picoloco-xd | 
-| Cristhian Jurado | @Cris_poli |
-| Doménica Dávila| @domedavila |
+| Nombre | Usuario de GitHub | Rol |
+|---|---|---|
+| Jurado Ibarra Cristhian Rafael | @*pendiente* | Líder del equipo |
+| Pico Quimis Jonathan Abisai | @*pendiente* | Integrante |
+| Natasha Salomé Ortiz Sánchez | @*pendiente* | Integrante |
+| Domenica Elizabeth Dávila Villao | @*pendiente* | Integrante |
 
 ## Créditos y licencias
 
-- Código: desarrollado por el equipo con guía y ayuda de inteligencia artificial (Claude, de Anthropic).
-- Imágenes: la mayoría de las imágenes del juego (fondos) fueron generadas con inteligencia artificial a partir de descripciones del equipo y texturas propias.
-- Personajes, la Dama, faroles, símbolos y objetos: dibujados con código (`_draw()`).
+- Código, escenas y diálogos: el equipo.
+- Sprites de Aurelio, Ramón y la Dama Tapada: hechos con el Universal LPC Spritesheet Generator (Liberated Pixel Cup). Licencias OGA-BY / CC-BY / CC-BY-SA / GPL: hay que dar crédito a los autores, listados en `assets/personajes/CREDITOS.txt`.
+- Fondos del patio, el cuarto y la cantina: generados con IA a partir de descripciones del equipo *(confirmar con la organización que está permitido)*.
+- Fondos del malecón, la calle, la plaza, la iglesia y la persecución: generados por el equipo con código (`herramientas/generar_fondos.py`) a partir de texturas propias.
 - Sonidos y música: generados por el equipo con código (síntesis), originales.
 - Susurros y voz de la Dama: texto a voz de Windows (voz «Microsoft Sabina», español de México) procesado por el equipo para sonar susurrado.
+- Ventana de inicio (menú, opciones, volumen, resolución, video de fondo): del proyecto PyWeekend del equipo.
+- Música del menú: «Dark Horror Soundscape», Universfield (Pixabay).
+- Algunas canciones y efectos de sonido de fondo fueron generados con apoyo de IA; gran parte del código se desarrolló con asistencia de IA.
 - Motor: Godot Engine (licencia MIT).
 - Fuente de la interfaz: la predeterminada de Godot (Open Sans, licencia SIL OFL).
 - Leyenda: La Dama Tapada, tradición oral de Guayaquil, Ecuador.
@@ -118,8 +124,8 @@ Debe terminar con `== RECORRIDO COMPLETO SIN ERRORES`. `acepta` prueba la otra r
 data/         diálogos (dialogos.json)
 scenes/       escenas (.tscn): ui, chapters, characters
 scripts/      código GDScript: autoload/ (estado global, audio, diálogos, transiciones),
-			  characters/ (Aurelio, la Dama, personajes), props/ (faroles, velas, símbolos…),
-			  chapters/ (un script por lugar), ui/ (interfaz y minijuegos)
+              characters/ (Aurelio, la Dama, personajes), props/ (faroles, velas, símbolos…),
+              chapters/ (un script por lugar), ui/ (interfaz y minijuegos)
 assets/       fondos (.png), audio (.wav), shaders de efectos de pantalla
 herramientas/ generador de fondos (Python) y sus texturas; Godot no lo importa
 tests/        prueba automática del recorrido completo

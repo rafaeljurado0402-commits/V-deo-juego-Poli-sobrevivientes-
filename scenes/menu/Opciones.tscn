@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/opciones.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/menu/fondo_opciones.jpeg" id="2_fondo"]
+
+[sub_resource type="StyleBoxFlat" id="Estilo_boton"]
+bg_color = Color(0, 0, 0, 0.68235296)
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="Estilo_boton_foco"]
+bg_color = Color(0.25, 0.12, 0.3, 0.8)
+border_width_left = 2
+border_color = Color(0.85, 0.7, 0.4, 1)
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+
+[node name="Opciones" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Gris" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.3650881, 0.3650879, 0.36508802, 0.87058824)
+
+[node name="Fondo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_fondo")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Botones" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -60.0
+offset_right = 95.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Volumen" type="Button" parent="Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("Estilo_boton")
+theme_override_styles/hover = SubResource("Estilo_boton_foco")
+theme_override_styles/focus = SubResource("Estilo_boton_foco")
+theme_override_styles/pressed = SubResource("Estilo_boton_foco")
+text = "Volumen"
+
+[node name="Resolucion" type="Button" parent="Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("Estilo_boton")
+theme_override_styles/hover = SubResource("Estilo_boton_foco")
+theme_override_styles/focus = SubResource("Estilo_boton_foco")
+theme_override_styles/pressed = SubResource("Estilo_boton_foco")
+text = "Resolución"
+
+[node name="Atras" type="Button" parent="Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("Estilo_boton")
+theme_override_styles/hover = SubResource("Estilo_boton_foco")
+theme_override_styles/focus = SubResource("Estilo_boton_foco")
+theme_override_styles/pressed = SubResource("Estilo_boton_foco")
+text = "Atrás"

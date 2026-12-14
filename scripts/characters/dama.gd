@@ -60,6 +60,7 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	_jugador = get_tree().get_first_node_in_group("jugador") as Jugador
 	_voz = AudioStreamPlayer2D.new()
+	_voz.bus = &"Efectos"
 	_voz.max_distance = 900.0
 	_voz.attenuation = 1.4
 	add_child(_voz)
@@ -216,33 +217,12 @@ func distancia_al_jugador() -> float:
 
 func _draw() -> void:
 	var flota := sin(_tiempo * 1.6) * 1.5
-	# Sombra (no toca el piso: flota).
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.35))
-	draw_circle(Vector2.ZERO, 9.0, Color(0, 0, 0, 0.45))
-	draw_set_transform(Vector2(0, flota - 2.0), 0.0, Vector2.ONE)
-	var negro := Color(0.0, 0.0, 0.0)
-	var violeta := Color("5b3a7a")
-	# Vestido largo hasta el piso, sin pies.
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(-5, -24), Vector2(5, -24), Vector2(11, 0), Vector2(-11, 0)]), negro)
-	draw_polyline(PackedVector2Array([Vector2(-11, 0), Vector2(-5, -24), Vector2(5, -24), Vector2(11, 0)]), violeta, 1.0)
-	# Brazos pegados al cuerpo.
-	draw_rect(Rect2(-8, -22, 3, 12), negro)
-	draw_rect(Rect2(5, -22, 3, 12), negro)
-	# Cabeza y tocado alto.
-	var cabeza := Vector2(0, -29)
-	draw_colored_polygon(PackedVector2Array([
-		cabeza + Vector2(-6, 4), cabeza + Vector2(-5, -6), cabeza + Vector2(0, -12),
-		cabeza + Vector2(5, -6), cabeza + Vector2(6, 4)]), negro)
-	if _velo < 0.5:
-		# Sin velo: la calavera.
-		draw_circle(cabeza, 5.0, Color("ddd5c0"))
-		var ojos := Color(0.75, 0.05, 0.05) if _furia > 0.0 else Color.BLACK
-		draw_rect(Rect2(cabeza + Vector2(-3, -1.5), Vector2(2, 2.2)), ojos)
-		draw_rect(Rect2(cabeza + Vector2(1, -1.5), Vector2(2, 2.2)), ojos)
-		draw_rect(Rect2(cabeza + Vector2(-0.5, 1.2), Vector2(1, 1)), Color.BLACK)
-		draw_line(cabeza + Vector2(-2.5, 3.3), cabeza + Vector2(2.5, 3.3), Color.BLACK, 1.0)
-	else:
-		draw_circle(cabeza, 5.0, Color(0.06, 0.04, 0.08))
-		draw_arc(cabeza, 5.0, PI * 1.1, PI * 1.9, 8, violeta, 1.0)
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	# Mira hacia Aurelio (si no hay jugador, de frente).
+	var direccion := "abajo"
+	if _jugador != null and is_instance_valid(_jugador):
+		var hacia := _jugador.global_position - global_position
+		if hacia.length() > 2.0:
+			direccion = Figura.nombre_direccion(hacia)
+	# Sprite de la mujer con capucha y velo; al subir el velo aparece su rostro
+	# (hojas dama_capucha y dama_sin_capucha en assets/personajes/).
+	SpriteLpc.dibujar_dama(self, direccion, _velo, _furia, Vector2(0, flota - 2.0), _tiempo)

@@ -45,9 +45,11 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	for i in CANALES_SFX:
 		var canal := AudioStreamPlayer.new()
+		canal.bus = &"Efectos"  # INTEGRACIÓN: control de volumen del menú
 		add_child(canal)
 		_canales.append(canal)
 	_ambiente = AudioStreamPlayer.new()
+	_ambiente.bus = &"Música Juego"  # INTEGRACIÓN: control de volumen del menú
 	add_child(_ambiente)
 
 

@@ -120,8 +120,10 @@ func _correr() -> void:
 			GameState.decision = GameState.Decision.ACEPTO if opcion_dama == 0 else GameState.Decision.RECHAZO
 		GameState.ir_a_capitulo(desde - 1)
 	else:
-		GameState.reiniciar()
-		GameState.ir_a_capitulo(0)
+		# Empieza como un jugador: en el menú de inicio, presionando "Jugar".
+		get_tree().change_scene_to_file("res://scenes/menu/Menu.tscn")
+		await _esperar_escena("Menu")
+		(get_tree().current_scene.get_node("%Jugar") as Button).pressed.emit()
 	if desde <= 1:
 		await _cap1()
 	if desde <= 2:
@@ -247,7 +249,7 @@ func _cap7_y_final() -> void:
 	await _esperar_escena("Creditos", 120.0)
 	await _esperar(2.0)
 	_tocar("interactuar")
-	await _esperar_escena("Titulo", 20.0)
+	await _esperar_escena("Menu", 20.0)
 
 
 func _tomar_salida(correcta: bool) -> void:

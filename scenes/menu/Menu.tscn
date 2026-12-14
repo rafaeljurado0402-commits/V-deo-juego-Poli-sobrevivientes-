@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/menu.gd" id="1_script"]
+[ext_resource type="VideoStream" path="res://assets/menu/intro_fondo_loop.ogv" id="2_video"]
+[ext_resource type="AudioStream" path="res://assets/menu/musica_menu.mp3" id="3_musica"]
+
+[sub_resource type="StyleBoxFlat" id="Estilo_boton"]
+bg_color = Color(0, 0, 0, 0.68235296)
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="Estilo_boton_foco"]
+bg_color = Color(0.25, 0.12, 0.3, 0.8)
+border_width_left = 2
+border_color = Color(0.85, 0.7, 0.4, 1)
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="VideoFondo" type="VideoStreamPlayer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("2_video")
+volume_db = -80.0
+autoplay = true
+expand = true
+loop = true
+
+[node name="MusicaMenu" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_musica")
+volume_db = 0.0
+autoplay = true
+bus = &"Menú"
+
+[node name="PanelIzquierdo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 152.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.83137256, 0.83137256, 0.83137256, 0.1882353)
+
+[node name="Botones" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -81.0
+offset_right = 144.0
+offset_bottom = 81.0
+grow_vertical = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="Jugar" type="Button" parent="Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Estilo_boton")
+theme_override_styles/hover = SubResource("Estilo_boton_foco")
+theme_override_styles/focus = SubResource("Estilo_boton_foco")
+theme_override_styles/pressed = SubResource("Estilo_boton_foco")
+text = "Jugar"
+
+[node name="Opciones" type="Button" parent="Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Estilo_boton")
+theme_override_styles/hover = SubResource("Estilo_boton_foco")
+theme_override_styles/focus = SubResource("Estilo_boton_foco")
+theme_override_styles/pressed = SubResource("Estilo_boton_foco")
+text = "Opciones"
+
+[node name="Salir" type="Button" parent="Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Estilo_boton")
+theme_override_styles/hover = SubResource("Estilo_boton_foco")
+theme_override_styles/focus = SubResource("Estilo_boton_foco")
+theme_override_styles/pressed = SubResource("Estilo_boton_foco")
+text = "Salir"

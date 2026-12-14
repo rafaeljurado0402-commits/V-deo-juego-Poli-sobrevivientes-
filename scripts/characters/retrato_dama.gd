@@ -5,14 +5,22 @@ extends CanvasLayer
 ## Se usa en las cinemáticas: aparece de cuerpo entero hasta los
 ## hombros, con el velo puesto; el velo sube despacio y deja ver la
 ## calavera. También sirve para el susto cuando atrapa a Aurelio.
-## Todo se dibuja con código (no usa imágenes).
+## El rostro es el sprite de la mujer (assets/personajes/dama_sin_capucha.png)
+## agrandado; el velo, la capucha y la furia se dibujan por código.
 ##
 ## Uso:  var retrato := RetratoDama.en(get_tree())
 ##       await retrato.mostrar()
 ##       await retrato.levantar_velo(5.0)
 
-const COLOR_HUESO := Color("ddd5c0")
 const COLOR_VIOLETA := Color("5b3a7a")
+
+## Parte del cuadro "abajo" de la hoja que se muestra: cabeza y hombros
+## (x, y, ancho y alto en píxeles del cuadro de 64 px).
+const RECORTE := Rect2(12, 8, 40, 48)
+## Cada píxel del sprite se dibuja de este tamaño.
+const ESCALA_SPRITE: float = 9.0
+## Esquina de arriba a la izquierda del sprite (deja la cara en (0, -20)).
+const RECORTE_DESTINO := Vector2(-180, -209)
 
 ## 1 = velo puesto, 0 = velo levantado.
 var velo: float = 1.0
@@ -93,7 +101,7 @@ func mostrar_furia(duracion: float = 1.2) -> void:
 	await get_tree().create_timer(duracion).timeout
 
 
-## Susto: la calavera salta a la pantalla y desaparece.
+## Susto: su rostro salta a la pantalla con los ojos rojos y desaparece.
 func susto(duracion: float = 1.0) -> void:
 	velo = 0.0
 	furia = 1.0
@@ -119,22 +127,20 @@ func _dibujar() -> void:
 	for i in 6:
 		_lienzo.draw_circle(Vector2(0, -30), 200.0 - i * 22.0, Color(COLOR_VIOLETA, 0.05))
 
-	# Hombros y vestido negro.
-	_lienzo.draw_colored_polygon(PackedVector2Array([
-		Vector2(-170, 200), Vector2(-120, 95 + respira), Vector2(-40, 70), Vector2(40, 70),
-		Vector2(120, 95 + respira), Vector2(170, 200)]), Color.BLACK)
-	_lienzo.draw_polyline(PackedVector2Array([
-		Vector2(-170, 200), Vector2(-120, 95 + respira), Vector2(-40, 70), Vector2(40, 70),
-		Vector2(120, 95 + respira), Vector2(170, 200)]), COLOR_VIOLETA, 2.0)
-
-	# Tocado alto (mantilla) detrás de la cabeza.
-	_lienzo.draw_colored_polygon(PackedVector2Array([
-		Vector2(-80, 40), Vector2(-75, -90), Vector2(-40, -150), Vector2(0, -170),
-		Vector2(40, -150), Vector2(75, -90), Vector2(80, 40)]), Color(0.02, 0.01, 0.03))
-
-	# Cuello y rostro: siempre la calavera debajo del velo.
-	_lienzo.draw_rect(Rect2(-20, 30, 40, 45), COLOR_HUESO.darkened(0.35))
-	_dibujar_calavera()
+	# La mujer: cabeza y hombros del sprite, agrandados. Al subir el velo la
+	# capucha se va desvaneciendo (igual que en el mapa, ver SpriteLpc).
+	var sin_capucha := SpriteLpc.textura("dama_sin_capucha")
+	var con_capucha := SpriteLpc.textura("dama_capucha")
+	if sin_capucha != null and con_capucha != null:
+		var fila: int = SpriteLpc.FILAS["abajo"]
+		var origen := Vector2(RECORTE.position.x, fila * SpriteLpc.CUADRO + RECORTE.position.y)
+		var fuente := Rect2(origen, RECORTE.size)
+		var destino := Rect2(RECORTE_DESTINO + Vector2(0, respira), RECORTE.size * ESCALA_SPRITE)
+		_lienzo.draw_texture_rect_region(sin_capucha, destino, fuente)
+		var a_capucha := SpriteLpc.alpha_capucha(velo)
+		if a_capucha > 0.0:
+			_lienzo.draw_texture_rect_region(con_capucha, destino, fuente, Color(1, 1, 1, a_capucha))
+		_dibujar_ojos_rojos()
 
 	# El velo cubre desde arriba hasta una altura que baja con "velo".
 	var arriba := -125.0
@@ -159,38 +165,10 @@ func _dibujar() -> void:
 	_lienzo.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
-func _dibujar_calavera() -> void:
-	var hueso := COLOR_HUESO
-	var sombra := hueso.darkened(0.45)
-	# Cráneo y mandíbula.
-	_elipse(Vector2(0, -20), Vector2(62, 78), hueso)
-	_elipse(Vector2(0, 48), Vector2(38, 24), hueso)
-	_elipse(Vector2(-44, 8), Vector2(10, 22), sombra)
-	_elipse(Vector2(44, 8), Vector2(10, 22), sombra)
-	# Cuencas de los ojos.
-	var ojo := Color.BLACK
-	_elipse(Vector2(-25, -8), Vector2(17, 20), ojo)
-	_elipse(Vector2(25, -8), Vector2(17, 20), ojo)
-	if furia > 0.0:
-		_lienzo.draw_circle(Vector2(-25, -6), 5.0, Color(0.9, 0.08, 0.05, furia))
-		_lienzo.draw_circle(Vector2(25, -6), 5.0, Color(0.9, 0.08, 0.05, furia))
-	else:
-		_lienzo.draw_circle(Vector2(-25, -6), 2.0, Color(0.85, 0.8, 0.95, 0.6))
-		_lienzo.draw_circle(Vector2(25, -6), 2.0, Color(0.85, 0.8, 0.95, 0.6))
-	# Nariz.
-	_lienzo.draw_colored_polygon(PackedVector2Array([Vector2(0, 8), Vector2(-8, 26), Vector2(8, 26)]), ojo)
-	# Dientes.
-	_lienzo.draw_rect(Rect2(-30, 36, 60, 18), Color(0.05, 0.03, 0.03))
-	for i in 8:
-		_lienzo.draw_rect(Rect2(-29 + i * 7.4, 37, 6, 7), hueso)
-		_lienzo.draw_rect(Rect2(-29 + i * 7.4, 46, 6, 7), hueso.darkened(0.1))
-	# Grietas.
-	_lienzo.draw_polyline(PackedVector2Array([Vector2(10, -95), Vector2(16, -75), Vector2(9, -60), Vector2(18, -42)]), sombra, 2.0)
-
-
-func _elipse(centro: Vector2, radios: Vector2, color: Color) -> void:
-	var puntos := PackedVector2Array()
-	for i in 24:
-		var angulo := TAU * i / 24.0
-		puntos.append(centro + Vector2(cos(angulo) * radios.x, sin(angulo) * radios.y))
-	_lienzo.draw_colored_polygon(puntos, color)
+## Ojos rojos brillantes cuando se ve el rostro y hay furia.
+func _dibujar_ojos_rojos() -> void:
+	if furia <= 0.0 or velo >= 0.5:
+		return
+	for x in [-34.0, 36.0]:
+		_lienzo.draw_circle(Vector2(x, -20), 11.0, Color(0.9, 0.08, 0.05, 0.35 * furia))
+		_lienzo.draw_circle(Vector2(x, -20), 6.0, Color(0.95, 0.12, 0.06, furia))

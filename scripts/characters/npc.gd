@@ -30,6 +30,13 @@ enum Objeto { NINGUNO, JARRA, GUITARRA, BASTON, PIPA, TRAPO, DOMINO }
 @export var mostrar_aviso: bool = true
 ## Tono de su vocecita al hablar (1.0 normal; menos = más grave). 0 la apaga.
 @export var tono_voz: float = 1.0
+## Si no está vacío, el personaje se dibuja con esa hoja de sprites de
+## assets/personajes/ (p. ej. "cantinero") en vez de con código. Los colores
+## de Apariencia solo valen para los personajes dibujados con código.
+@export var sprite: String = "":
+	set(valor):
+		sprite = valor
+		queue_redraw()
 ## Lo que lleva en la mano (se dibuja sobre el personaje).
 @export var objeto: Objeto = Objeto.NINGUNO:
 	set(valor):
@@ -217,6 +224,13 @@ func interactuar(jugador: Jugador) -> void:
 
 func _draw() -> void:
 	var respira := sin(_tiempo * 1.6) * 0.015
+	if not sprite.is_empty():
+		# Al hablar se mece un poquito (los sprites no mueven la boca).
+		var meneo := Vector2(0.0, -absf(sin(_tiempo * 16.0)) * 0.7) if _boca > 0.0 else Vector2.ZERO
+		SpriteLpc.dibujar(self, sprite, _direccion, 0.0, {"respira": respira, "desplazamiento": meneo})
+		_dibujar_objeto()
+		_dibujar_aviso()
+		return
 	Figura.dibujar(self, _direccion, {
 		"ropa": color_ropa, "piel": color_piel, "pelo": color_pelo, "pantalon": color_pantalon,
 		"sombrero": con_sombrero, "sombrero_color": color_sombrero, "bigote": con_bigote,

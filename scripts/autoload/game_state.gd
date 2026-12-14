@@ -30,7 +30,8 @@ const USOS_AGUA: int = 2
 ## Orden correcto de los símbolos (pista del viejo de la cantina, Cap. II).
 const ORDEN_SIMBOLOS := ["cruz", "ancla", "llave", "flor"]
 
-const RUTA_TITULO: String = "res://scenes/ui/Titulo.tscn"
+## INTEGRACIÓN: la ventana de inicio ahora es el menú del proyecto PyWeekend.
+const RUTA_TITULO: String = "res://scenes/menu/Menu.tscn"
 const RUTA_CREDITOS: String = "res://scenes/ui/Creditos.tscn"
 
 ## Lista de capítulos en orden. Para agregar o reordenar capítulos,

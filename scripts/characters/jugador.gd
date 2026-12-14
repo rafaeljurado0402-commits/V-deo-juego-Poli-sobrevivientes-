@@ -21,11 +21,9 @@ const DISTANCIA_ROSARIO: float = 300.0
 const DISTANCIA_AGUA: float = 120.0
 const RADIO_INTERACCION: float = 12.0
 
-## Apariencia de Aurelio: sombrero de paja toquilla, abrigo marrón y bigote.
-const APARIENCIA := {
-	"ropa": Color("5a3d2b"), "pantalon": Color("2b2522"), "piel": Color("c99a76"),
-	"pelo": Color("2a1d14"), "sombrero": true, "sombrero_color": Color("dccb94"), "bigote": true,
-}
+## Hoja de sprites de Aurelio (assets/personajes/). Para quitarle la pala
+## basta con poner "aurelio_sin_pala".
+const HOJA_SPRITE := "aurelio"
 
 ## Correr solo se habilita en la persecución final (Cap. VI).
 @export var puede_correr: bool = false
@@ -164,9 +162,7 @@ func _acotar(valor: float, minimo: float, maximo: float) -> float:
 
 
 func _draw() -> void:
-	var apariencia := APARIENCIA.duplicate()
-	apariencia["agachado"] = agachado
-	Figura.dibujar(self, Figura.nombre_direccion(direccion), apariencia, _fase)
+	SpriteLpc.dibujar(self, HOJA_SPRITE, Figura.nombre_direccion(direccion), _fase, {"agachado": agachado})
 
 
 func _avanzar_pasos(distancia: float, rapidez: float) -> void:

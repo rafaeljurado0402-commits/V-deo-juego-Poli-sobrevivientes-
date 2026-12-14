@@ -36,9 +36,11 @@ func _ready() -> void:
 	GameState.cordura_visible = true
 	GameState.vidas_visibles = true
 	_voz = AudioStreamPlayer2D.new()
+	_voz.bus = &"Efectos"
 	_voz.max_distance = 600.0
 	add_child(_voz)
 	_corazon = AudioStreamPlayer.new()
+	_corazon.bus = &"Efectos"
 	add_child(_corazon)
 	_corazon.stream = load("res://assets/audio/sfx/latido.wav") as AudioStream
 

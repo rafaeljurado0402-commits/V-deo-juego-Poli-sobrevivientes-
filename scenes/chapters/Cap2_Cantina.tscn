@@ -149,6 +149,7 @@ radio_luz = 80.0
 unique_name_in_owner = true
 script = ExtResource("4_npc")
 nombre = "Ramón"
+sprite = "cantinero"
 objeto = 5
 tono_voz = 0.9
 position = Vector2(410, 206)
